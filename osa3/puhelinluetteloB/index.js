@@ -40,7 +40,7 @@ app.delete('/api/persons/:id', (request, response, next) => {
 
   // etitään hlö iideen kauta ja poistetaan hänet mongosta
   Person.findByIdAndDelete(id)
-    .then(result => {
+    .then(() => {
 
       // Jos poisto onnistuu eli poistettava muistiinpano on olemassa, vastataan
       // statuskoodilla 204 no content sillä mukaan ei lähetetä mitään dataa
@@ -90,13 +90,12 @@ app.post('/api/persons', (request, response, next) => {
           error: 'name must be unique'
         })
       }
-        
       const person = new Person({
         name: body.name,
         number: body.number,
       })
 
-     return person.save().then(savedPerson => {
+      return person.save().then(savedPerson => {
 
         // 201 -> uusi hlö on luotu onnistuneesti
         // sit palautetaan tallennettu hlö JSON-muodossa frontendille
@@ -127,7 +126,7 @@ app.put('/api/persons/:id', (request, response, next) => {
 })
 
 morgan.token('body', (request) => {
-    return JSON.stringify(request.body)
+  return JSON.stringify(request.body)
 })
 
 const PORT = process.env.PORT || 3001
