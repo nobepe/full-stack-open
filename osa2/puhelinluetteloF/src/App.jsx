@@ -49,11 +49,11 @@ const addPerson = (event) => {
     const newname = newName.trim()
     const newnumber = newNumber.trim()
     
-    // jos nro on annettu, tarkistetaan, et se on vaan nroita, muuten alert
-    if (newnumber !== '' && !/^\d+$/.test(newnumber)) {
+    // jos nro on annettu, tarkistetaan, et se on oikeaa muotoa, muuten alert
+    if (newnumber !== '' && !/^(?:\d{2}-\d{5,}|\d{3}-\d{4,})$/.test(newnumber)) {
       alert(`${newnumber} is not a valid number`)
       return
-    }
+     }
 
     const nameObject = {
       name: newname,
